@@ -1,0 +1,143 @@
+{
+ "crs": "EPSG:32650",
+ "crs_name": "WGS 84 / UTM zone 50N",
+ "resolution_m": 30.0,
+ "width": 6992,
+ "height": 7039,
+ "origin": {
+  "x": 348780.0,
+  "y": 4561890.0
+ },
+ "bounds": [
+  348780.0,
+  4350720.0,
+  558540.0,
+  4561890.0
+ ],
+ "bbox_ll_buffered": [
+  115.246284,
+  39.305956,
+  117.678673,
+  41.194892
+ ],
+ "elevation_min_m": -44.89,
+ "elevation_max_m": 2415.06,
+ "heightmap_encoding": "RGB16 packed: value = R*256 + G; elevation = min + (value/65535)*(max-min)，min/max 取自 heightmap_ranges 对应尺寸",
+ "heightmap_sizes": [
+  2048,
+  4096
+ ],
+ "heightmap_ranges": {
+  "2048": {
+   "min_m": -15.48,
+   "max_m": 2393.56
+  },
+  "4096": {
+   "min_m": -33.64,
+   "max_m": 2406.93
+  }
+ },
+ "mask_resampling": "nearest（类别数据，不做插值）",
+ "mask_encoding": "L mode: 0 = outside Beijing, 1..16 = district index (see district_index)",
+ "district_index": {
+  "1": {
+   "index": 1,
+   "name": "东城区",
+   "name_en": "Dongcheng District",
+   "adcode": 110101
+  },
+  "2": {
+   "index": 2,
+   "name": "西城区",
+   "name_en": "Xicheng District",
+   "adcode": 110102
+  },
+  "3": {
+   "index": 3,
+   "name": "朝阳区",
+   "name_en": "Chaoyang District",
+   "adcode": 110105
+  },
+  "4": {
+   "index": 4,
+   "name": "丰台区",
+   "name_en": "Fengtai District",
+   "adcode": 110106
+  },
+  "5": {
+   "index": 5,
+   "name": "石景山区",
+   "name_en": "Shijingshan District",
+   "adcode": 110107
+  },
+  "6": {
+   "index": 6,
+   "name": "海淀区",
+   "name_en": "Haidian District",
+   "adcode": 110108
+  },
+  "7": {
+   "index": 7,
+   "name": "门头沟区",
+   "name_en": "Mentougou District",
+   "adcode": 110109
+  },
+  "8": {
+   "index": 8,
+   "name": "房山区",
+   "name_en": "Fangshan District",
+   "adcode": 110111
+  },
+  "9": {
+   "index": 9,
+   "name": "通州区",
+   "name_en": "Tongzhou District",
+   "adcode": 110112
+  },
+  "10": {
+   "index": 10,
+   "name": "顺义区",
+   "name_en": "Shunyi District",
+   "adcode": 110113
+  },
+  "11": {
+   "index": 11,
+   "name": "昌平区",
+   "name_en": "Changping District",
+   "adcode": 110114
+  },
+  "12": {
+   "index": 12,
+   "name": "大兴区",
+   "name_en": "Daxing District",
+   "adcode": 110115
+  },
+  "13": {
+   "index": 13,
+   "name": "怀柔区",
+   "name_en": "Huairou District",
+   "adcode": 110116
+  },
+  "14": {
+   "index": 14,
+   "name": "平谷区",
+   "name_en": "Pinggu District",
+   "adcode": 110117
+  },
+  "15": {
+   "index": 15,
+   "name": "密云区",
+   "name_en": "Miyun District",
+   "adcode": 110118
+  },
+  "16": {
+   "index": 16,
+   "name": "延庆区",
+   "name_en": "Yanqing District",
+   "adcode": 110119
+  }
+ },
+ "source_dem": "Copernicus DEM GLO-30 Public (DSM), EGM2008 vertical datum",
+ "source_license": "Copernicus DEM licence (free use with attribution)",
+ "generated_at": "2026-12-06T17:20:51"
+}

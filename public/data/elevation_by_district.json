@@ -1,0 +1,178 @@
+{
+ "东城区": {
+  "index": 1,
+  "name_en": "Dongcheng District",
+  "adcode": 110101,
+  "min_m": 24.6,
+  "max_m": 75.1,
+  "mean_m": 46.6,
+  "p95_m": 52.0,
+  "cells": 46539,
+  "cell_area_m2": 900.0
+ },
+ "西城区": {
+  "index": 2,
+  "name_en": "Xicheng District",
+  "adcode": 110102,
+  "min_m": 30.9,
+  "max_m": 84.5,
+  "mean_m": 50.2,
+  "p95_m": 55.8,
+  "cells": 56150,
+  "cell_area_m2": 900.0
+ },
+ "朝阳区": {
+  "index": 3,
+  "name_en": "Chaoyang District",
+  "adcode": 110105,
+  "min_m": 12.2,
+  "max_m": 93.5,
+  "mean_m": 35.2,
+  "p95_m": 46.7,
+  "cells": 503979,
+  "cell_area_m2": 900.0
+ },
+ "丰台区": {
+  "index": 4,
+  "name_en": "Fengtai District",
+  "adcode": 110106,
+  "min_m": 19.3,
+  "max_m": 652.7,
+  "mean_m": 67.5,
+  "p95_m": 132.0,
+  "cells": 339462,
+  "cell_area_m2": 900.0
+ },
+ "石景山区": {
+  "index": 5,
+  "name_en": "Shijingshan District",
+  "adcode": 110107,
+  "min_m": 50.0,
+  "max_m": 798.7,
+  "mean_m": 138.5,
+  "p95_m": 390.5,
+  "cells": 93438,
+  "cell_area_m2": 900.0
+ },
+ "海淀区": {
+  "index": 6,
+  "name_en": "Haidian District",
+  "adcode": 110108,
+  "min_m": 28.5,
+  "max_m": 1276.5,
+  "mean_m": 101.3,
+  "p95_m": 409.6,
+  "cells": 478352,
+  "cell_area_m2": 900.0
+ },
+ "门头沟区": {
+  "index": 7,
+  "name_en": "Mentougou District",
+  "adcode": 110109,
+  "min_m": 57.6,
+  "max_m": 2294.0,
+  "mean_m": 741.3,
+  "p95_m": 1431.6,
+  "cells": 1607984,
+  "cell_area_m2": 900.0
+ },
+ "房山区": {
+  "index": 8,
+  "name_en": "Fangshan District",
+  "adcode": 110111,
+  "min_m": 19.6,
+  "max_m": 2034.0,
+  "mean_m": 391.3,
+  "p95_m": 1039.0,
+  "cells": 2214892,
+  "cell_area_m2": 900.0
+ },
+ "通州区": {
+  "index": 9,
+  "name_en": "Tongzhou District",
+  "adcode": 110112,
+  "min_m": 0.5,
+  "max_m": 69.7,
+  "mean_m": 19.2,
+  "p95_m": 27.6,
+  "cells": 1006531,
+  "cell_area_m2": 900.0
+ },
+ "顺义区": {
+  "index": 10,
+  "name_en": "Shunyi District",
+  "adcode": 110113,
+  "min_m": -0.0,
+  "max_m": 627.2,
+  "mean_m": 42.4,
+  "p95_m": 60.2,
+  "cells": 1131741,
+  "cell_area_m2": 900.0
+ },
+ "昌平区": {
+  "index": 11,
+  "name_en": "Changping District",
+  "adcode": 110114,
+  "min_m": 21.4,
+  "max_m": 1424.1,
+  "mean_m": 286.0,
+  "p95_m": 860.8,
+  "cells": 1490727,
+  "cell_area_m2": 900.0
+ },
+ "大兴区": {
+  "index": 12,
+  "name_en": "Daxing District",
+  "adcode": 110115,
+  "min_m": 5.2,
+  "max_m": 76.5,
+  "mean_m": 30.1,
+  "p95_m": 44.1,
+  "cells": 1150503,
+  "cell_area_m2": 900.0
+ },
+ "怀柔区": {
+  "index": 13,
+  "name_en": "Huairou District",
+  "adcode": 110116,
+  "min_m": 2.9,
+  "max_m": 1693.8,
+  "mean_m": 534.5,
+  "p95_m": 1065.7,
+  "cells": 2356744,
+  "cell_area_m2": 900.0
+ },
+ "平谷区": {
+  "index": 14,
+  "name_en": "Pinggu District",
+  "adcode": 110117,
+  "min_m": 5.4,
+  "max_m": 1230.1,
+  "mean_m": 215.2,
+  "p95_m": 665.2,
+  "cells": 1052439,
+  "cell_area_m2": 900.0
+ },
+ "密云区": {
+  "index": 15,
+  "name_en": "Miyun District",
+  "adcode": 110118,
+  "min_m": -44.9,
+  "max_m": 1702.4,
+  "mean_m": 351.0,
+  "p95_m": 838.1,
+  "cells": 2471361,
+  "cell_area_m2": 900.0
+ },
+ "延庆区": {
+  "index": 16,
+  "name_en": "Yanqing District",
+  "adcode": 110119,
+  "min_m": 328.5,
+  "max_m": 2227.3,
+  "mean_m": 734.3,
+  "p95_m": 1158.3,
+  "cells": 2215373,
+  "cell_area_m2": 900.0
+ }
+}

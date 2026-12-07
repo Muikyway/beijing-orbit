@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>北京全域地形沙盘 · M1–M4</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231b2028'/%3E%3Cpath d='M2 12 L6 5 L9 9 L11 7 L14 12 Z' fill='%239fc3dc'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="北京全域三维地形沙盘"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <svg id="card-leader" aria-hidden="true"><line id="card-leader-line" /><circle id="card-leader-dot" r="3.5" /></svg>
+
+  <aside class="route-card" id="route-card" hidden>
+    <button class="rc-close" id="rc-close" type="button" aria-label="关闭线路卡片">×</button>
+    <div class="rc-head"><span class="rc-idx" id="rc-idx"></span><span class="rc-name" id="rc-name"></span></div>
+    <div class="rc-meta" id="rc-meta"></div>
+    <div class="rc-rows" id="rc-rows"></div>
+    <div class="rc-peaks" id="rc-peaks"></div>
+    <div class="rc-safety" id="rc-safety"></div>
+    <div class="rc-src" id="rc-src"></div>
+  </aside>
+
+  <section class="hud hud-profile" id="profile-panel" hidden>
+    <div class="pf-head">
+      <span class="pf-title" id="pf-title"></span>
+      <span class="pf-sub" id="pf-sub"></span>
+      <span class="pf-tip" id="pf-tip"></span>
+    </div>
+    <svg class="pf-svg" id="pf-svg" role="img" aria-label="线路海拔剖面"></svg>
+  </section>
+
+  <header class="hud hud-title">
+    <div class="brand">BEIJING TERRAIN</div>
+    <div class="brand-sub">// 北京全域地形沙盘 · 16 区 · 市界内高程 −45 → 2,294 m</div>
+    <div class="brand-note">Copernicus DEM GLO-30（DSM，垂直基准 EGM2008）· 区界 OpenStreetMap（ODbL）</div>
+  </header>
+
+  <section class="hud hud-readout" aria-live="polite">
+    <div class="row"><span class="k">经度</span><span class="v" id="r-lon">—</span></div>
+    <div class="row"><span class="k">纬度</span><span class="v" id="r-lat">—</span></div>
+    <div class="row"><span class="k">高程</span><span class="v" id="r-elev">—</span></div>
+    <div class="row"><span class="k">所属区</span><span class="v" id="r-dist">—</span></div>
+    <div class="row"><span class="k">坡度</span><span class="v" id="r-slope">—</span></div>
+    <div class="row"><span class="k">太阳高度</span><span class="v" id="r-sun">—</span></div>
+    <div class="row"><span class="k">太阳方位</span><span class="v" id="r-az">—</span></div>
+    <div class="row"><span class="k">垂直夸张</span><span class="v" id="r-exag">×3.0</span></div>
+    <div class="compass-row">
+      <div class="sun-compass" aria-hidden="true"><i class="sc-cam"></i><i class="sc-dot" id="sc-dot"></i></div>
+      <span class="compass-note">太阳相对当前视角的方位<br />（三角 = 视线方向，圆点 = 太阳）</span>
+    </div>
+  </section>
+
+  <div class="hud-right">
+    <section class="hud hud-info" id="district-info" hidden>
+      <div class="info-name" id="info-name"></div>
+      <div class="row"><span class="k">面积（本项目几何）</span><span class="v" id="info-area">—</span></div>
+      <div class="row"><span class="k">DEM 地表最高</span><span class="v" id="info-max">—</span></div>
+      <div class="row"><span class="k">区内具名最高峰</span><span class="v" id="info-peak">—</span></div>
+      <div class="row"><span class="k">区内山峰数</span><span class="v" id="info-peaks">—</span></div>
+      <div class="row"><span class="k">境内线路</span><span class="v" id="info-routes">—</span></div>
+      <div class="row"><span class="k">英文名</span><span class="v" id="info-en">—</span></div>
+      <div class="row"><span class="k">来源</span><span class="v" id="info-src">—</span></div>
+    </section>
+
+    <section class="hud hud-routes" id="routes-panel" hidden>
+      <div class="panel-title">线路 <span class="panel-sub" id="routes-sub"></span></div>
+      <ul class="route-list" id="route-list"></ul>
+      <div class="route-detail" id="route-detail" hidden>
+        <div class="rd-name" id="rd-name"></div>
+        <div class="row"><span class="k">关系合计里程</span><span class="v" id="rd-total">—</span></div>
+        <div class="row"><span class="k">累计爬升（区间）</span><span class="v" id="rd-ascent">—</span></div>
+        <div class="row"><span class="k">最高 / 最低海拔</span><span class="v" id="rd-elev">—</span></div>
+        <div class="row"><span class="k">所属区</span><span class="v" id="rd-districts">—</span></div>
+        <div class="row"><span class="k">主链（自动判定·最长链）</span><span class="v" id="rd-main">—</span></div>
+        <div class="row"><span class="k">支线 / 未连通</span><span class="v" id="rd-roles">—</span></div>
+        <div class="chain-list" id="rd-chains"></div>
+        <div class="rd-src" id="rd-src"></div>
+        <div class="rd-note" id="rd-note"></div>
+      </div>
+      <div class="panel-note">数字取自 <code>routes_analysis.json</code>（30 m DEM 实算）；主链为机械规则判定，待人工复核。</div>
+    </section>
+  </div>
+
+  <section class="hud hud-districts">
+    <div class="panel-title">分区 <span class="panel-sub">16 区 · 点击定位</span></div>
+    <label class="switch">
+      <input type="checkbox" id="tint" checked />
+      <span>分区着色</span>
+    </label>
+    <label class="switch">
+      <input type="checkbox" id="peaks-toggle" checked />
+      <span>山峰标注</span>
+    </label>
+    <label class="switch">
+      <input type="checkbox" id="hydro-toggle" checked />
+      <span>水系</span>
+    </label>
+    <label class="ctl-inline">
+      <span>性能</span>
+      <select id="perf" aria-label="性能模式">
+        <option value="auto" selected>自动</option>
+        <option value="high">高</option>
+        <option value="low">低（关标注）</option>
+      </select>
+    </label>
+    <ul class="district-list" id="district-list"></ul>
+    <div class="panel-actions">
+      <button id="isolate-btn" type="button" disabled>抽离本区</button>
+      <button id="city-btn" type="button">全市视图</button>
+    </div>
+    <div class="panel-status" id="status-line"></div>
+    <div class="panel-note">归属取自 mask 栅格（唯一），区界描边用 OSM 矢量多边形。</div>
+  </section>
+
+  <section class="hud hud-controls">
+    <label class="ctl">
+      <span class="ctl-k">垂直夸张</span>
+      <input id="exag" type="range" min="1" max="5" step="0.1" value="3" />
+      <span class="ctl-v" id="exag-v">×3.0</span>
+    </label>
+    <label class="ctl">
+      <span class="ctl-k">等高线</span>
+      <select id="interval">
+        <option value="50" selected>首曲线 50 m · 计曲线 250 m</option>
+        <option value="100">首曲线 100 m · 计曲线 500 m</option>
+        <option value="200">首曲线 200 m · 计曲线 1000 m</option>
+        <option value="20">首曲线 20 m · 计曲线 100 m</option>
+        <option value="10">首曲线 10 m · 计曲线 50 m</option>
+      </select>
+    </label>
+    <label class="ctl">
+      <span class="ctl-k">线宽</span>
+      <input id="linewidth" type="range" min="0.6" max="3" step="0.1" value="1.4" />
+      <span class="ctl-v" id="linewidth-v">1.4 px</span>
+    </label>
+    <div class="ctl-sep" aria-hidden="true"></div>
+    <label class="ctl">
+      <span class="ctl-k">天气</span>
+      <select id="weather" aria-label="天气（模拟，非实时气象数据）">
+        <option value="clear" selected>晴</option>
+        <option value="cloudy">多云</option>
+        <option value="overcast">阴</option>
+        <option value="rain">雨</option>
+        <option value="snow">雪</option>
+        <option value="fog">雾</option>
+      </select>
+    </label>
+    <label class="ctl">
+      <span class="ctl-k">时刻</span>
+      <input id="hour" type="range" min="0" max="24" step="0.25" value="16" />
+      <span class="ctl-v" id="hour-v">16:00</span>
+    </label>
+    <label class="ctl">
+      <span class="ctl-k">日期</span>
+      <select id="season" aria-label="日期（节气）">
+        <option value="spring" selected>春分 3/20</option>
+        <option value="summer">夏至 6/21</option>
+        <option value="autumn">秋分 9/23</option>
+        <option value="winter">冬至 12/22</option>
+      </select>
+    </label>
+    <div class="ctl">
+      <span class="ctl-k">播放 / 视角</span>
+      <div class="ctl-checks">
+        <button id="play" type="button" aria-pressed="false">时间流动：关</button>
+        <button id="face-sun" type="button" title="把相机转到太阳方位并压低视线（平视地平线）">转向太阳</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="ctl-k">图层</span>
+      <div class="ctl-checks">
+        <label class="switch"><input type="checkbox" id="clouds-toggle" checked /><span>云朵</span></label>
+        <label class="switch"><input type="checkbox" id="birds-toggle" checked /><span>飞鸟</span></label>
+        <label class="switch"><input type="checkbox" id="sea-toggle" /><span>云海</span></label>
+      </div>
+    </div>
+    <label class="ctl">
+      <span class="ctl-k">云顶高度</span>
+      <input id="sea-alt" type="range" min="200" max="1800" step="50" value="700" aria-label="云海云顶高度（米）" />
+      <span class="ctl-v" id="sea-alt-v">700 m</span>
+    </label>
+    <div class="ctl-note">云朵在沙盘外的背景层，云层悬在地形上空并投下云影，飞鸟在最上层。日照、天气、云朵、云层、飞鸟与云海均为模拟，非实时数据。</div>
+  </section>
+
+  <section class="hud hud-legend">
+    <div class="legend-title">高程色带（m）</div>
+    <div class="legend-bar" id="legend-bar"></div>
+    <div class="legend-scale" id="legend-scale"></div>
+    <div class="legend-forms" id="legend-forms"></div>
+    <div class="legend-lines">
+      <span class="ln ln-minor"></span>首曲线 <span id="lg-minor">50 m</span>
+      <span class="ln ln-major"></span>计曲线 <span id="lg-major">250 m</span>
+    </div>
+    <div class="legend-credit">
+      地形 © Copernicus DEM GLO-30（DSM）<br />
+      区界 © OpenStreetMap contributors（ODbL 1.0）<br />
+      面积按本项目边界几何计算（16,462.0 km²），与官方 16,410.54 km² 略有差异
+    </div>
+  </section>
+
+  <footer class="hud hud-hint" aria-label="操作提示">
+    <span>左键拖动 旋转</span><span>右键 / Shift 拖动 平移</span><span>滚轮 缩放</span><span>双击 复位</span><span>单击地形 选中该区</span><span>单击线路 选中线路</span><span>悬停线路 / 剖面 联动</span>
+  </footer>
+  <div id="loader" role="status">
+    <div class="loader-brand">BEIJING TERRAIN</div>
+    <div class="loader-bar"><i id="loader-fill"></i></div>
+    <div class="loader-text" id="loader-text">正在准备地形数据…</div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

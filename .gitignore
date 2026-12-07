@@ -1,0 +1,12 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vite/
+
+# 本地 QA 参考截图（体积大，README 用图已另存到 docs/）
+shots/
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
