@@ -1,5 +1,7 @@
 MIT License
 
+本许可仅适用于本仓库的**源代码**；`public/data/` 下的地理数据遵循各自来源的许可（Copernicus DEM GLO-30 / OpenStreetMap contributors，ODbL 1.0），署名与共享要求见 README「来源与许可」。
+
 Copyright (c) 2026 Haoran Xi (Muikyway)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
