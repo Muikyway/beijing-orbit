@@ -28,6 +28,13 @@
 
 ## 快速开始
 
+```bash
+git clone git@github.com:Muikyway/beijing-orbit.git
+cd beijing-orbit
+```
+
+（仓库根目录就是站点本体；需要 HTTPS 方式时把地址换成 `https://github.com/Muikyway/beijing-orbit.git`）
+
 环境要求：
 
 | 用途 | 要求 |
